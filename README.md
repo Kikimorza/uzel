@@ -19,6 +19,13 @@ curl -fsSL https://raw.githubusercontent.com/<ВАШ_РЕПО>/main/scripts/inst
 `uzel://pair?…` — вставьте её в приложении: **Настройки → Добавить сервер**. Показать снова: `sudo uzel-pair`.
 Откройте порт `7700/tcp` у хостинг-провайдера. Всё: «включил и забыл».
 
+## Отпечатки для проверки
+
+* Ключ релизов (ed25519, подписывает серверные обновления): `607c80a389fb185b75b7502e1dc1b84e6014b2ecd8e666ca72c67cddc0ea0a4d`
+* Сертификат подписи APK (SHA-256): `6538de6e405a89bbb44b2840cfb10a804871f41cb3aa6edaa50fcc65d174e492`
+  (`apksigner verify --print-certs Uzel.apk`). APK: `release/Uzel.apk`.
+* Требования к серверу: Ubuntu 24.04+ (glibc 2.39+), x86_64.
+
 ## Как это работает
 
 | | Обычный пользователь | Владелец мощного сервера (≥2 ядер, ≥2 ГБ RAM) |
@@ -86,7 +93,7 @@ curl -fsSL https://raw.githubusercontent.com/<ВАШ_РЕПО>/main/scripts/inst
 git clone … && cd uzel
 scripts/init.sh ВАШ/репо          # один раз: ключ релизов (хранить офлайн!) + настройка install.sh
 git add -A && git commit -m init && git push
-scripts/release.sh 1.0.0          # сборка сервера и APK, подпись, публикация через gh
+scripts/release.sh 1.0.1          # сборка сервера и APK, подпись, коммит в release/ и push
 ```
 
 * `server/` — Rust (tokio + rustls). Тесты: `cargo test`.
