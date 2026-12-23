@@ -1,0 +1,5 @@
+product=uzel-server
+version=1.0.0
+min=1.0.0
+sha256-x86_64=570fff49302b169b3734081b0b53227cd7bf634c76b5dc2417d71fadd27f5a28
+sha256-apk=ef19efcfb1fbadcce577236d4bff18e76638ffb40790439b803be05a06b0b35f
