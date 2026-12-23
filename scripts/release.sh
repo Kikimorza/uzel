@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds, signs and publishes a release (server + Android app) to GitHub.
+# Builds, signs and publishes a release (server + Android app) into the repo's release/ folder.
 #   scripts/release.sh 1.0.1 [min-version]
 # min-version (default = this version) makes the update mandatory: servers older than it
 # stop serving 48 hours after they first see the signed manifest, unless they update.
@@ -31,6 +31,10 @@ UZEL_SEEDS_URL=$SEEDS scripts/build-apk.sh "$OUT/apk"
 cp "$OUT/apk/Uzel.apk" "$OUT/Uzel.apk"
 # The APK hash is covered by the signature too (sha256-apk), so it can be verified independently of GitHub.
 server/target/release/uzel-release sign "$KEY" "$VER" "$MIN" "$OUT" "${ARGS[@]}" "apk=$OUT/Uzel.apk"
-gh release create "v$VER" -R "$REPO" --title "Uzel $VER" --notes "Подписанный релиз $VER" \
-  "$OUT"/uzel-server-* "$OUT/manifest.txt" "$OUT/manifest.sig" "$OUT/Uzel.apk"
-echo "Выпущено v$VER. Серверы обновятся сами в течение часа."
+# Release files live in the repo (release/) and are served from raw.githubusercontent.com.
+# Trust comes from the signature, not from GitHub.
+mkdir -p release && cp "$OUT"/uzel-server-* "$OUT/manifest.txt" "$OUT/manifest.sig" "$OUT/Uzel.apk" release/
+git add release server/Cargo.toml
+git commit -q -m "Release $VER" -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+git push origin HEAD:main
+echo "Выпущено $VER. Серверы обновятся сами в течение часа."

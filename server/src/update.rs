@@ -69,7 +69,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
         .and_then(|k| k.try_into().ok())
         .ok_or("неверный UZEL_PUBKEY")?;
     let arch = std::env::consts::ARCH;
-    let base = format!("https://github.com/{repo}/releases/latest/download");
+    let base = format!("https://raw.githubusercontent.com/{repo}/main/release");
     // Test builds only (never shipped): lets the integration test serve releases from localhost.
     #[cfg(feature = "test-base")]
     let base = std::env::var("UZEL_TEST_BASE").unwrap_or(base);

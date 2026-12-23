@@ -2,7 +2,7 @@ target/
 out/
 build/
 dist/
-*.apk
 *.keystore
 *.key
 .uzel-config
+!release/*.apk

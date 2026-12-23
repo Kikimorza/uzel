@@ -36,7 +36,7 @@ main() {
 
   say "Ключ релизов (сверьте с опубликованным вне GitHub): $(printf %s "$PUBKEY" | sha256sum | cut -c1-16)"
   say "Скачиваю и проверяю подпись релиза"
-  local base="https://github.com/$REPO/releases/latest/download" tmp
+  local base="https://raw.githubusercontent.com/$REPO/main/release" tmp
   tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
   curl -fsSL --proto '=https' --tlsv1.2 "$base/manifest.txt" -o "$tmp/manifest.txt"
   curl -fsSL --proto '=https' --tlsv1.2 "$base/manifest.sig" -o "$tmp/manifest.sig"
